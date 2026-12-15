@@ -1,14 +1,75 @@
+import { useState } from "react";
 import { useCrm, useUi, useNow } from "../context.jsx";
 import Crm from "../domain/crm.mjs";
 import Service from "../domain/service.mjs";
-import { Avatar, Icon } from "../components/UI.jsx";
+import { Avatar, Icon, Ring, waitLabel } from "../components/UI.jsx";
 
-function waitLabel(ms) {
-  const minutes = Math.floor(ms / 60000);
-  if (minutes < 1) return "agora";
-  if (minutes < 60) return `${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  return `${hours}h ${String(minutes % 60).padStart(2, "0")}min`;
+const WEEK = ["D", "S", "T", "Q", "Q", "S", "S"];
+function Calendar({ reminders, now }) {
+  const [offset, setOffset] = useState(0);
+  const base = new Date(now);
+  const first = new Date(base.getFullYear(), base.getMonth() + offset, 1);
+  const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  const marks = new Set(
+    reminders
+      .map((r) => new Date(r.at))
+      .filter(
+        (d) =>
+          d.getFullYear() === first.getFullYear() &&
+          d.getMonth() === first.getMonth(),
+      )
+      .map((d) => d.getDate()),
+  );
+  const today = new Date(now);
+  const isToday = (d) =>
+    today.getFullYear() === first.getFullYear() &&
+    today.getMonth() === first.getMonth() &&
+    today.getDate() === d;
+  const cells = [
+    ...Array(first.getDay()).fill(null),
+    ...Array.from({ length: days }, (_, i) => i + 1),
+  ];
+  return (
+    <section className="insight-card calendar" aria-label="Calendário">
+      <header>
+        <button
+          className="cal-nav"
+          aria-label="Mês anterior"
+          onClick={() => setOffset(offset - 1)}
+        >
+          ‹
+        </button>
+        <h2>
+          {first.toLocaleDateString("pt-BR", {
+            month: "long",
+            year: "numeric",
+          })}
+        </h2>
+        <button
+          className="cal-nav"
+          aria-label="Próximo mês"
+          onClick={() => setOffset(offset + 1)}
+        >
+          ›
+        </button>
+      </header>
+      <div className="cal-grid">
+        {WEEK.map((d, i) => (
+          <span className="cal-week" key={i}>
+            {d}
+          </span>
+        ))}
+        {cells.map((d, i) => (
+          <span
+            key={i}
+            className={`cal-day ${d && isToday(d) ? "today" : ""} ${d && marks.has(d) ? "marked" : ""}`}
+          >
+            {d}
+          </span>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 export default function Overview() {
@@ -28,6 +89,9 @@ export default function Overview() {
   const onTime = open.length
     ? Math.round(((open.length - waiting.length) / open.length) * 100)
     : 100;
+  const mineShare = open.length
+    ? Math.round((mine.length / open.length) * 100)
+    : 0;
   const sectors = Crm.allowedSectors(actor, state.sectors).map((name) => ({
     name,
     total: open.filter((c) => c.sector === name).length,
@@ -36,38 +100,10 @@ export default function Overview() {
   const peak = Math.max(1, ...sectors.map((s) => s.total));
   const firstName = (actor.name || "").split(" ")[0];
   const stats = [
-    {
-      label: "Em aberto",
-      value: open.length,
-      icon: "chat",
-      tone: "accent",
-      page: "attendance",
-      hint: `${mine.length} com você`,
-    },
-    {
-      label: "Aguardando resposta",
-      value: waiting.length,
-      icon: "clock",
-      tone: "warn",
-      page: "attendance",
-      hint: waiting.length ? "Responda primeiro" : "Nada pendente",
-    },
-    {
-      label: "Janela fechada",
-      value: closedWindow.length,
-      icon: "shield",
-      tone: "danger",
-      page: "contacts",
-      hint: "Só modelos aprovados",
-    },
-    {
-      label: "Lembretes",
-      value: reminders.length,
-      icon: "list",
-      tone: "ok",
-      page: "reminders",
-      hint: overdue.length ? `${overdue.length} vencidos` : "Em dia",
-    },
+    ["Em aberto", open.length, "chat", "accent", "attendance"],
+    ["Aguardando resposta", waiting.length, "clock", "warn", "attendance"],
+    ["Janela fechada", closedWindow.length, "shield", "danger", "contacts"],
+    ["Lembretes", reminders.length, "list", "ok", "reminders"],
   ];
   return (
     <div className="overview">
@@ -81,118 +117,133 @@ export default function Overview() {
               : "Nenhum cliente esperando resposta agora."}
           </p>
         </div>
-        <button
-          className="primary"
-          onClick={() => ui.setDialog({ type: "contact" })}
-        >
-          <Icon name="plus" />
-          Novo cliente
-        </button>
       </div>
-      <section className="stat-grid" aria-label="Indicadores">
-        {stats.map((s) => (
-          <button
-            key={s.label}
-            className={`stat-card tone-${s.tone}`}
-            onClick={() => ui.navigate(s.page)}
-          >
-            <span className="stat-icon">
-              <Icon name={s.icon} />
-            </span>
-            <strong>{s.value}</strong>
-            <span className="stat-label">{s.label}</span>
-            <small>{s.hint}</small>
-          </button>
-        ))}
-      </section>
-      <section className="surface overview-health">
-        <div>
-          <span className="eyebrow">ATENDIMENTO EM DIA</span>
-          <strong>{onTime}%</strong>
-        </div>
+      <section className="hero-card" aria-label="Atendimento em dia">
+        <small>Atendimento em dia</small>
+        <strong>{onTime}%</strong>
         <div
           className="meter"
           role="img"
           aria-label={`${onTime}% das conversas em aberto estão respondidas`}
         >
           <span style={{ width: `${onTime}%` }}>{onTime}%</span>
+          <i />
+        </div>
+        <div className="hero-stats">
+          {stats.map(([label, value, icon, tone, page]) => (
+            <button
+              key={label}
+              className={`mini-stat tone-${tone}`}
+              onClick={() => ui.navigate(page)}
+            >
+              <Icon name={icon} />
+              <b>{value}</b>
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
       </section>
-      <div className="overview-columns">
-        <section className="surface overview-panel">
+      <div className="overview-grid">
+        <section className="insight-card table-card">
           <header>
             <h2>Fila de espera</h2>
             <button className="link" onClick={() => ui.navigate("attendance")}>
               Ver todos
             </button>
           </header>
-          {waiting.slice(0, 5).map((c) => (
-            <button
-              key={c.id}
-              className="queue-row"
-              aria-label={`Abrir atendimento de ${c.name}`}
-              onClick={() => ui.openConversation(c.id)}
-            >
-              <Avatar contact={c} />
-              <span>
-                <b>{c.name}</b>
-                <small>{c.preview || c.sector}</small>
-              </span>
-              <em>{waitLabel(Service.waitMs(c, now))}</em>
-            </button>
-          ))}
+          <table className="mini-table">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Setor</th>
+                <th>Espera</th>
+              </tr>
+            </thead>
+            <tbody>
+              {waiting.slice(0, 5).map((c) => (
+                <tr key={c.id}>
+                  <td>
+                    <button
+                      className="row-link"
+                      aria-label={`Abrir atendimento de ${c.name}`}
+                      onClick={() => ui.openConversation(c.id)}
+                    >
+                      <Avatar contact={c} small />
+                      <b>{c.name}</b>
+                    </button>
+                  </td>
+                  <td>{c.sector}</td>
+                  <td>
+                    <em className="wait-chip">
+                      {waitLabel(Service.waitMs(c, now))}
+                    </em>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           {!waiting.length && (
             <p className="panel-empty">Tudo respondido. Bom trabalho!</p>
           )}
         </section>
-        <section className="surface overview-panel">
+        <Calendar reminders={reminders} now={now} />
+        <section className="insight-card">
           <header>
             <h2>Conversas por setor</h2>
           </header>
-          <div className="bar-chart" role="list">
-            {sectors.map((s) => (
-              <div className="bar-row" role="listitem" key={s.name}>
-                <span>{s.name}</span>
-                <div className="bar-track">
-                  <i style={{ width: `${(s.total / peak) * 100}%` }} />
-                </div>
-                <b>{s.total}</b>
+          <div className="column-chart tall" role="list">
+            {sectors.map((x) => (
+              <div role="listitem" key={x.name} title={x.name}>
+                <b>{x.total}</b>
+                <i style={{ height: `${(x.total / peak) * 100}%` }} />
+                <span>{x.name.slice(0, 4)}</span>
               </div>
             ))}
-            {!sectors.length && (
-              <p className="panel-empty">Nenhum setor disponível.</p>
-            )}
           </div>
         </section>
-        <section className="surface overview-panel">
+        <section className="insight-card rings-card">
           <header>
-            <h2>Próximos lembretes</h2>
-            <button className="link" onClick={() => ui.navigate("reminders")}>
-              Abrir
-            </button>
+            <h2>Ritmo da equipe</h2>
           </header>
-          {reminders.slice(0, 4).map((r) => (
-            <div className="reminder-mini" key={r.id}>
-              <span className={Date.parse(r.at) < now ? "dot late" : "dot"} />
-              <span>
-                <b>{r.text}</b>
-                <small>
-                  {visible.find((c) => c.id === r.contactId)?.name} ·{" "}
-                  {new Date(r.at).toLocaleString("pt-BR", {
-                    day: "2-digit",
-                    month: "2-digit",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </small>
-              </span>
+          <div className="ring-line">
+            <Ring
+              value={onTime}
+              color="var(--teal)"
+              label={`${onTime}% em dia`}
+            />
+            <div>
+              <small>Em dia</small>
+              <strong>{onTime}%</strong>
             </div>
-          ))}
-          {!reminders.length && (
-            <p className="panel-empty">Nenhum lembrete pendente.</p>
-          )}
+          </div>
+          <div className="ring-line">
+            <Ring
+              value={mineShare}
+              color="var(--danger)"
+              label={`${mineShare}% com você`}
+            />
+            <div>
+              <small>Com você</small>
+              <strong>{mineShare}%</strong>
+            </div>
+          </div>
         </section>
       </div>
+      <section className="promo-banner">
+        <p>
+          {overdue.length
+            ? `${overdue.length} ${overdue.length === 1 ? "lembrete venceu" : "lembretes venceram"}. Retome o contato com seus clientes.`
+            : "Fora da janela de 24 horas, só modelos aprovados podem ser enviados."}
+        </p>
+        <button
+          className="primary"
+          onClick={() =>
+            ui.navigate(overdue.length ? "reminders" : "templates")
+          }
+        >
+          {overdue.length ? "Ver lembretes" : "Ver modelos"}
+        </button>
+      </section>
     </div>
   );
 }

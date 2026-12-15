@@ -82,7 +82,7 @@ export default function Settings() {
             <input
               type={type}
               required
-              readOnly={store.cloud && key==='name'}
+              readOnly={store.cloud && key === "name"}
               value={data[key]}
               onChange={(e) => setData({ ...data, [key]: e.target.value })}
             />

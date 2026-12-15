@@ -213,6 +213,7 @@ function Workspace() {
           <span className="brand-icon">K</span>
           <span className="brand-name">Klivo</span>
         </a>
+        <div className="nav-label">Atendimento</div>
         <nav aria-label="Principal">
           {items.map(([page, label, icon]) => (
             <button
@@ -229,6 +230,7 @@ function Workspace() {
           ))}
         </nav>
         <div className="sidebar-bottom">
+          <div className="nav-label">Gerenciar</div>
           <button
             className={`nav-item ${ui.page === "settings" ? "active" : ""}`}
             aria-current={ui.page === "settings" ? "page" : undefined}
@@ -245,14 +247,18 @@ function Workspace() {
             onClick={() => ui.navigate("settings")}
           >
             <Avatar contact={{ name: actor.name, color: "blue" }} />
+            <span>
+              <b>{actor.name}</b>
+              <small>{actor.role}</small>
+            </span>
           </button>
         </div>
       </aside>
       <main className="app-main">
         <header className="topbar">
           <div className="topbar-title">
-            <span className="breadcrumb">{state.profile.company}</span>
             <b>{titles[ui.page] || "Lembretes"}</b>
+            <span className="breadcrumb">{state.profile.company}</span>
           </div>
           <div className="top-actions">
             <span className="connection" title="Status da integração">

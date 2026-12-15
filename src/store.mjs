@@ -153,7 +153,7 @@ export function initialState(storage, now = Date.now()) {
     : state.team.find((a) => a.name === "André Saulo")?.id || state.team[0].id;
   state.contacts ||= seeded;
   state.messages ||= {};
-  state.theme ||= "light";
+  state.theme ||= "dark";
   state.serviceSort ||= "unanswered";
   state.reminders ||= [];
   state.audit ||= [];

@@ -169,7 +169,7 @@ export default function Auth() {
         <a className="auth-brand" href="/">
           k<span>Klivo</span>
         </a>
-        <div>
+        <div className="auth-copy">
           <span className="auth-eyebrow">CADA CONVERSA, MAIS PERTO.</span>
           <h1>
             Seu atendimento.
@@ -180,6 +180,32 @@ export default function Auth() {
             Organize contatos, acompanhe sua equipe e dê atenção a cada
             conversa.
           </p>
+        </div>
+        <div className="auth-mock" aria-hidden="true">
+          <div className="mock-card mock-ring">
+            <svg viewBox="0 0 80 80" width="72" height="72">
+              <circle cx="40" cy="40" r="32" className="ring-track" />
+              <circle
+                cx="40"
+                cy="40"
+                r="32"
+                className="ring-value"
+                stroke="#4eb59f"
+                strokeDasharray="160 201"
+                transform="rotate(-90 40 40)"
+              />
+            </svg>
+            <span>Em dia</span>
+          </div>
+          <div className="mock-card mock-bars">
+            {[40, 70, 55, 90, 62].map((h, i) => (
+              <i key={i} style={{ height: `${h}%` }} />
+            ))}
+          </div>
+          <div className="mock-card mock-chat">
+            <p>Olá! Gostaria de um orçamento.</p>
+            <p className="out">Claro, já te respondo.</p>
+          </div>
         </div>
         <small>Feito para aproximar pessoas.</small>
       </section>

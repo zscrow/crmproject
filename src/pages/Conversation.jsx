@@ -15,7 +15,7 @@ export default function Conversation() {
     ui = useUi();
   const [reply, setReply] = useState(null),
     [query, setQuery] = useState(""),
-    [details, setDetails] = useState(false),
+    [details, setDetails] = useState(() => window.innerWidth >= 1500),
     [showList, setShowList] = useState(false);
   const [viewBusy, setViewBusy] = useState(false);
   const now = useNow(),
@@ -70,7 +70,7 @@ export default function Conversation() {
   const owner = state.team.find((a) => a.id === c?.assigneeId);
   useEffect(() => {
     setReply(null);
-    setDetails(false);
+    setDetails(window.innerWidth >= 1500);
     setShowList(false);
     stick.current = true;
     skipAutoRead.current = false;

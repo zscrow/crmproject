@@ -61,3 +61,37 @@ export function Empty({
     </div>
   );
 }
+
+export function Ring({ value, color = "var(--accent)", label, size = 84 }) {
+  const r = 34,
+    c = 2 * Math.PI * r,
+    v = Math.max(0, Math.min(100, value));
+  return (
+    <svg
+      className="ring"
+      width={size}
+      height={size}
+      viewBox="0 0 80 80"
+      role="img"
+      aria-label={label || `${v}%`}
+    >
+      <circle cx="40" cy="40" r={r} className="ring-track" />
+      <circle
+        cx="40"
+        cy="40"
+        r={r}
+        className="ring-value"
+        stroke={color}
+        strokeDasharray={`${(c * v) / 100} ${c}`}
+        transform="rotate(-90 40 40)"
+      />
+    </svg>
+  );
+}
+export function waitLabel(ms) {
+  const minutes = Math.floor(ms / 60000);
+  if (minutes < 1) return "agora";
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  return `${hours}h ${String(minutes % 60).padStart(2, "0")}min`;
+}
