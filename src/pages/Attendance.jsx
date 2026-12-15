@@ -329,7 +329,9 @@ export function ServiceCard({ contact: c }) {
       </button>
       <footer className="service-tile-footer">
         <span className="sector-chip">{c.sector}</span>
-        <em className="state-pill">
+        <em
+          className={`state-pill ${status === "closed" ? "is-closed" : Service.isWaiting(c) ? "is-waiting" : "is-ok"}`}
+        >
           {status === "closed"
             ? "Janela fechada"
             : Service.isWaiting(c)

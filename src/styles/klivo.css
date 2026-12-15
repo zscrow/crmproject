@@ -8,7 +8,7 @@
   --accent-soft: #6d5ce826;
   --on-accent: #fff;
   --rail: linear-gradient(180deg, #7566ee 0%, #5a48d8 100%);
-  --side: #c9cbd5;
+  --side: #e4e6f0;
   --side-ink: #23243a;
   --coral: #f4695f;
   --ok: #34c88a;
@@ -49,7 +49,7 @@ html[data-theme="dark"] {
   --accent-strong: #6d5ce8;
   --accent-soft: #8071f02b;
   --bg: #12131a;
-  --side: #1a1b26;
+  --side: #1d1e2b;
   --side-ink: #eceef8;
   --panel: #262838;
   --card: #30324a;
@@ -358,10 +358,9 @@ input[type="radio"] {
   border-radius: 11px;
 }
 .nav-item.active {
-  background: #fff;
-  color: #23243a;
+  background: var(--accent-soft);
+  color: var(--accent);
   opacity: 1;
-  box-shadow: 0 10px 22px -12px #000a;
 }
 .nav-item.active .nav-icon {
   background: var(--accent);
@@ -429,6 +428,7 @@ input[type="radio"] {
   line-height: 1.2;
 }
 .topbar-title b {
+  display: none;
   font-size: 16px;
 }
 .breadcrumb {
@@ -689,15 +689,6 @@ input[type="radio"] {
 .mini-stat:hover {
   background: color-mix(in srgb, var(--tone) 22%, var(--card-2));
 }
-.mini-stat.tone-warn {
-  --tone: var(--warn);
-}
-.mini-stat.tone-danger {
-  --tone: var(--coral);
-}
-.mini-stat.tone-ok {
-  --tone: var(--teal);
-}
 .mini-stat .icon {
   grid-row: span 2;
   width: 38px;
@@ -855,7 +846,7 @@ input[type="radio"] {
   max-width: 22px;
   min-height: 4px;
   border-radius: 99px;
-  background: var(--coral);
+  background: var(--accent);
 }
 .ring {
   flex: none;
@@ -894,20 +885,13 @@ input[type="radio"] {
   flex-wrap: wrap;
   padding: 22px 26px;
   border-radius: 22px;
-  background: linear-gradient(100deg, var(--accent-strong), var(--accent));
-  color: #fff;
-  overflow: hidden;
-  position: relative;
+  background: var(--card);
 }
 .promo-banner p {
   max-width: 560px;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.35;
-}
-.promo-banner .primary {
-  background: #fff;
-  color: var(--accent-strong);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
 }
 
 /* ───────── Atendimentos ───────── */
@@ -923,46 +907,51 @@ input[type="radio"] {
   align-items: center;
   gap: 14px;
   padding: 16px 20px;
-  border-radius: 20px;
-  background: var(--tone);
-  color: #fff;
+  border-radius: 18px;
+  background: var(--card);
+  border: 2px solid transparent;
   text-align: left;
   transition:
-    transform 0.15s,
-    box-shadow 0.15s;
+    background 0.15s,
+    border-color 0.15s;
 }
 .shortcut-card.tone-teal {
-  --tone: var(--teal);
+  --tone: var(--ok);
 }
 .shortcut-card.tone-slate {
-  --tone: #5b5d77;
+  --tone: var(--muted);
 }
 .shortcut-card:hover {
-  transform: translateY(-2px);
+  background: var(--card-2);
 }
 .shortcut-card.active {
-  box-shadow:
-    0 0 0 3px var(--panel),
-    0 0 0 5px var(--tone);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .shortcut-card > span:nth-child(2) {
   display: grid;
   flex: 1;
 }
 .shortcut-card b {
-  font-size: 16px;
+  font-size: 15px;
 }
 .shortcut-card small {
-  opacity: 0.85;
-  font-size: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.shortcut-card > .icon {
+  color: var(--muted);
+  width: 16px;
+  height: 16px;
 }
 .shortcut-icon {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: #00000026;
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+  color: var(--tone);
 }
 .sector-quickbar {
   display: grid;
@@ -1005,18 +994,6 @@ input[type="radio"] {
   height: 100%;
   border-radius: 99px;
   background: var(--tile, var(--accent));
-}
-.sector-quickbar button:nth-child(2) {
-  --tile: var(--coral);
-}
-.sector-quickbar button:nth-child(3) {
-  --tile: var(--warn);
-}
-.sector-quickbar button:nth-child(4) {
-  --tile: var(--teal);
-}
-.sector-quickbar button:nth-child(5) {
-  --tile: #6aa7ff;
 }
 .sector-quickbar button.active {
   background: var(--accent);
@@ -1181,15 +1158,16 @@ input[type="radio"] {
   font-size: 12px;
 }
 .sector-chip {
-  padding: 3px 11px;
-  border-radius: 99px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 700;
+  color: var(--muted);
+  font-weight: 600;
 }
-.state-pill {
-  background: color-mix(in srgb, var(--state) 20%, transparent);
-  color: var(--state);
+.state-pill.is-ok {
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+}
+.state-pill.is-closed {
+  background: color-mix(in srgb, var(--coral) 18%, transparent);
+  color: var(--coral);
 }
 .service-tile-footer button {
   display: inline-flex;
@@ -1259,28 +1237,6 @@ input[type="radio"] {
   height: 32px;
   font-size: 11px;
 }
-.avatar.blue {
-  background: #5b8def2b;
-  color: #7aa5ff;
-}
-.avatar.green {
-  background: #34c88a2b;
-  color: var(--ok);
-}
-.avatar.purple {
-  background: #a370f72b;
-  color: #b890ff;
-}
-.avatar.orange,
-.avatar.yellow {
-  background: #f2a14a2b;
-  color: var(--warn);
-}
-.avatar.pink,
-.avatar.red {
-  background: #f2675d2b;
-  color: var(--danger);
-}
 .user .avatar {
   background: #fff;
   color: var(--accent-strong);
@@ -1306,17 +1262,14 @@ input[type="radio"] {
   font-size: 11px;
   font-weight: 700;
 }
-.tag.cliente {
-  background: #34c88a24;
-  color: var(--ok);
-}
+.tag.cliente,
 .tag.lead {
-  background: #f2a14a24;
-  color: var(--warn);
+  background: var(--card-2);
+  color: var(--ink);
 }
 .sector-tag {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--card-2);
+  color: var(--muted);
 }
 .mine-badge {
   background: #34c88a24;
