@@ -383,11 +383,20 @@ textarea {
   font-weight: 400;
 }
 
-/* Search: keep the text clear of the leading icon */
-input[type="search"],
-.search-field input,
-.service-search input {
-  padding-left: 38px;
+/* Search: the icon is a flex sibling of the input, so only the gap is needed */
+.service-search,
+.search {
+  gap: 8px;
+}
+.service-search input,
+.search input {
+  padding-left: 0;
+}
+
+/* Settings form: use the available width instead of a narrow column */
+.settings-form {
+  max-width: 960px;
+  padding: 26px 28px;
 }
 
 /* Smaller screens: keep the header and navigation compact */
@@ -397,6 +406,45 @@ input[type="search"],
   }
   .nav-item {
     padding: 6px 8px;
+  }
+  /* Sector bar and filters scroll sideways instead of wrapping into many rows */
+  .sector-quickbar,
+  .service-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .sector-quickbar::-webkit-scrollbar,
+  .service-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+  .sector-quickbar > *,
+  .service-toolbar > * {
+    flex: 0 0 auto;
+  }
+  .service-toolbar .service-search {
+    flex: 0 0 min(260px, 78vw);
+  }
+  /* Navigation: one scrollable row instead of a tall grid */
+  .sidebar nav {
+    display: flex !important;
+    overflow-x: auto;
+    gap: 4px;
+    scrollbar-width: none;
+  }
+  .sidebar nav::-webkit-scrollbar {
+    display: none;
+  }
+  .sidebar nav .nav-item {
+    flex: 0 0 auto;
+    min-width: 78px;
+  }
+  /* Agent selector: give the name room to show */
+  .agent-switcher select {
+    min-width: 170px;
+    max-width: 100%;
+    font-size: 13px;
   }
 }
 
