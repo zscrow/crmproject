@@ -301,7 +301,8 @@ body {
 }
 .service-tile-main {
   gap: 8px;
-  padding: 0;
+  min-height: 0;
+  padding: 12px 14px 6px;
 }
 .service-tile-main > * {
   margin-top: 0;
@@ -311,6 +312,36 @@ body {
   color: var(--muted);
   padding-top: 8px;
   margin-top: 8px;
+}
+
+/* Client cards: tighter, with all actions on one row */
+.contact-card {
+  padding: 14px 16px;
+  gap: 10px;
+}
+.contact-card .card-top {
+  gap: 10px;
+}
+.contact-card .contact-info {
+  gap: 4px;
+  font-size: 13px;
+}
+.contact-card .card-bottom {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding-top: 10px;
+  margin-top: auto;
+}
+.contact-card .card-bottom > button {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  gap: 6px;
+  justify-content: center;
 }
 
 /* Respect the user's motion preference */
