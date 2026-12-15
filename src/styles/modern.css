@@ -344,6 +344,62 @@ body {
   justify-content: center;
 }
 
+/* Consistent segmented tabs across pages (pills, one active style) */
+.audit-tabs button,
+.message-library-tabs button,
+.transfer-tabs button,
+.service-tabs button {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+.audit-tabs button:hover:not(:disabled),
+.message-library-tabs button:hover:not(:disabled),
+.transfer-tabs button:hover:not(:disabled),
+.service-tabs button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--accent);
+}
+.audit-tabs button.active,
+.message-library-tabs button.active,
+.transfer-tabs button.active,
+.service-tabs button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Form fields: regular weight and comfortable text size */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Search: keep the text clear of the leading icon */
+input[type="search"],
+.search-field input,
+.service-search input {
+  padding-left: 38px;
+}
+
+/* Smaller screens: keep the header and navigation compact */
+@media (max-width: 760px) {
+  .content {
+    padding: 14px 14px 24px;
+  }
+  .nav-item {
+    padding: 6px 8px;
+  }
+}
+
 /* Respect the user's motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
