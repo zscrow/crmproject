@@ -193,6 +193,126 @@ textarea:hover {
   color: var(--accent);
 }
 
+/* Density: a tighter, more scannable CRM layout */
+body {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.content {
+  padding: 20px 24px 32px;
+}
+.topbar {
+  min-height: 52px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.sidebar {
+  padding-top: 20px;
+}
+.nav-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  margin-top: 14px;
+}
+.nav-item {
+  padding: 8px 10px;
+  font-size: 14px;
+  gap: 10px;
+}
+.service-heading {
+  margin-bottom: 12px;
+}
+.service-heading h1 {
+  font-size: 22px;
+  font-weight: 650;
+  margin: 0;
+}
+.service-heading p {
+  font-size: 13px;
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+/* Sector quick bar as compact pills */
+.sector-quickbar {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.sector-quickbar button {
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.sector-quickbar button.active {
+  background: var(--soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Toolbar: one row, one height */
+.service-toolbar {
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.service-search input,
+.queue-sort-control select,
+.unanswered-filter {
+  height: 36px;
+  font-size: 13px;
+}
+.service-search input {
+  padding-left: 34px;
+}
+.service-search svg {
+  left: 12px;
+}
+.unanswered-filter {
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+}
+.unanswered-filter:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.unanswered-filter.active {
+  background: var(--soft);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Conversation tiles: denser, clearer hierarchy */
+.service-grid {
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.service-tile {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.service-tile-main {
+  gap: 8px;
+  padding: 0;
+}
+.service-tile-main > * {
+  margin-top: 0;
+}
+.service-tile-footer {
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
 /* Respect the user's motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
