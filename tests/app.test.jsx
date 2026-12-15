@@ -9,9 +9,13 @@ import {
 } from "@testing-library/react";
 import App from "../src/App.jsx";
 import { createCrmStore, initialState } from "../src/store.mjs";
+// The app opens on the Painel; these flows start from the attendance list.
+const openAttendance = () =>
+  fireEvent.click(screen.getByRole("button", { name: /^Atendimentos$/ }));
 const mount = () => {
   const store = createCrmStore({ storage: localStorage });
   render(<App store={store} />);
+  openAttendance();
   return store;
 };
 it.each([/← Atendimentos/, /Finalizar atendimento/])(
@@ -331,6 +335,7 @@ it("renders inline day dividers in history without a floating date", () => {
   ];
   const store = createCrmStore({ storage: localStorage, seed });
   render(<App store={store} />);
+  openAttendance();
   fireEvent.click(
     screen.getByRole("button", { name: "Abrir atendimento de Mariana Costa" }),
   );

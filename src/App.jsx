@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { StoreContext, UiContext, useCrm, useUi } from "./context.jsx";
 import Crm from "./domain/crm.mjs";
 import { Icon, Avatar } from "./components/UI.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
 import Attendance from "./pages/Attendance.jsx";
 import Contacts from "./pages/Contacts.jsx";
 import Conversation from "./pages/Conversation.jsx";
@@ -21,7 +22,7 @@ import {
 
 function UiProvider({ children }) {
   const { store } = useCrm();
-  const [page, setPage] = useState("attendance"),
+  const [page, setPage] = useState("dashboard"),
     [selected, setSelected] = useState(null),
     [dialog, setDialog] = useState(null),
     [viewer, setViewer] = useState(null),
@@ -144,6 +145,7 @@ function Workspace() {
   const admin = Crm.isAdmin(actor);
   const canLogs = Crm.capability(actor, "viewLogs");
   const items = [
+    ["dashboard", "Painel", "grid"],
     ["attendance", "Atendimentos", "chat"],
     ["contacts", "Clientes", "contacts"],
     ["templates", "Templates", "mail"],
@@ -156,6 +158,8 @@ function Workspace() {
     ui.setViewer(null);
   }, [actor.id]);
   const titles = {
+    dashboard: "Painel",
+    reminders: "Lembretes",
     attendance: "Atendimentos",
     conversation: "Conversas",
     contacts: "Clientes",
@@ -300,7 +304,9 @@ function Workspace() {
           {store.cloud && session && (
             <WorkspaceOnboarding user={session.user} store={store} />
           )}
-          {ui.page === "attendance" ? (
+          {ui.page === "dashboard" ? (
+            <Dashboard />
+          ) : ui.page === "attendance" ? (
             <Attendance />
           ) : ui.page === "contacts" ? (
             <Contacts />

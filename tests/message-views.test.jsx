@@ -20,6 +20,7 @@ test("reads require focus and marking unread does not immediately mark the conve
   store.setViewed = vi.fn().mockResolvedValue(undefined);
   const view = render(<App store={store} />);
   try {
+    fireEvent.click(screen.getByRole("button", { name: /^Atendimentos$/ }));
     fireEvent.click(
       screen.getByRole("button", {
         name: "Abrir atendimento de Mariana Costa",

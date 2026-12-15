@@ -1,6 +1,6 @@
 import React from "react";
 import { test, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import Demo, { demoStorage } from "../src/Demo.jsx";
 test("local demo isolates browser data and opens without calling a server or Meta", () => {
   localStorage.setItem("zc-contacts", "production-data-must-stay-untouched");
@@ -17,6 +17,7 @@ test("local demo isolates browser data and opens without calling a server or Met
     expect(
       screen.getByText("Demonstração local · sem envios reais"),
     ).toBeDefined();
+    fireEvent.click(screen.getByRole("button", { name: /^Atendimentos$/ }));
     expect(
       screen.getByRole("button", {
         name: "Abrir atendimento de Mariana Costa",
