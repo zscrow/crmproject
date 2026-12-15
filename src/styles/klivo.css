@@ -447,6 +447,7 @@ input[type="radio"] {
 .connection {
   display: inline-flex;
   align-items: center;
+  height: 40px;
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
@@ -465,20 +466,31 @@ input[type="radio"] {
 }
 .theme-toggle {
   width: 40px;
+  height: 40px;
+  min-height: 0;
   padding: 0;
   border-radius: 50%;
 }
 .agent-switcher {
-  display: grid;
-  gap: 2px;
-  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 4px 0 14px;
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 12px;
   color: var(--muted);
+  white-space: nowrap;
 }
 .agent-switcher select {
-  min-height: 36px;
-  padding: 4px 12px;
+  height: 32px;
+  min-height: 0;
+  padding: 0 12px;
+  border: 0;
   border-radius: 999px;
-  font-size: 12px;
+  background: var(--card-2);
+  font-size: 12.5px;
 }
 .account-controls {
   display: flex;
@@ -1709,6 +1721,7 @@ input[type="radio"] {
 }
 .conversation-event {
   align-self: center;
+  justify-self: center;
   padding: 6px 14px;
   border-radius: 99px;
   background: var(--card-2);
@@ -1724,12 +1737,14 @@ input[type="radio"] {
 }
 .message-bubble.sent {
   align-self: flex-end;
+  justify-self: end;
   border-radius: 18px 18px 6px 18px;
   background: var(--accent);
   color: #fff;
 }
 .message-bubble.received {
   align-self: flex-start;
+  justify-self: start;
 }
 .message-author {
   display: flex;
