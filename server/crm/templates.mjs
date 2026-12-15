@@ -1,4 +1,5 @@
 import { templateSchema } from "../../src/domain/whatsapp-template.mjs";
+import { GRAPH_BASE } from "./meta-api.mjs";
 export async function approvedTemplates(env, accountId, fetcher = fetch) {
   if (!env.META_ACCESS_TOKEN)
     throw Error("O token do WhatsApp não está configurado.");
@@ -6,9 +7,7 @@ export async function approvedTemplates(env, accountId, fetcher = fetch) {
   let after;
   for (let page = 0; page < 10; page++) {
     const url = new URL(
-      "https://graph.facebook.com/v27.0/" +
-        encodeURIComponent(accountId) +
-        "/message_templates",
+      GRAPH_BASE + encodeURIComponent(accountId) + "/message_templates",
     );
     url.searchParams.set(
       "fields",

@@ -66,14 +66,18 @@ outras empresas, provedores de IA, tratamento de dados ou atividades reguladas.
   sob controle do Klivo, preservando somente o que tenha justificativa aplicável.
 - Rever documentos públicos a cada mudança de funcionalidade ou fornecedor.
 
-## Estado conhecido em 18/11/2026
+## Estado conhecido em 18/11/2026 (histórico)
+
+Esta seção registra o diagnóstico de 18/11/2026 e não descreve o estado atual.
+Para o que foi implementado depois, veja a seção "Etapa implementada em 19/11/2026".
 
 - API oficial, assinatura de webhooks, controles por empresa, janela no servidor,
   consulta a modelos aprovados e prevenção de reenvio incerto existem no código.
 - O envio de modelos usa declaração do atendente (`consent: true`), sem um fluxo
   completo de evidências da autorização e revogação.
-- Não foi encontrado controle persistente de descadastramento no fluxo de envio.
-  Isso é uma lacuna; não demonstra que um pedido real tenha sido desrespeitado.
+- Na data deste diagnóstico, não havia controle persistente de descadastramento no
+  fluxo de envio. Isso era uma lacuna; não demonstra que um pedido real tenha sido
+  desrespeitado. Está implementado desde 19/11/2026 (veja abaixo).
 - Páginas públicas não identificam nominalmente o responsável nem esclarecem a
   relação Klivo/Alovi Tech. Esses dados precisam vir do responsável real.
 - A revisão de textos corrige a afirmação desatualizada de que o envio não existe

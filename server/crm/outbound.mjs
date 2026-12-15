@@ -5,6 +5,7 @@ import Session from "../../src/domain/session.mjs";
 import { quoteMessage } from "../../src/services/chat.mjs";
 import { digest } from "./auth.mjs";
 import { payloadOf } from "./inbound.mjs";
+import { GRAPH_BASE } from "./meta-api.mjs";
 import {
   blockedFor,
   templatePermissionError,
@@ -227,9 +228,7 @@ export async function sendReply(env, c, user, body, fetcher = fetch) {
   // Reserve before the external side effect. An uncertain request is never resent automatically.
   try {
     const response = await fetcher(
-      "https://graph.facebook.com/v27.0/" +
-        connection.phone_number_id +
-        "/messages",
+      GRAPH_BASE + connection.phone_number_id + "/messages",
       {
         method: "POST",
         headers: {
@@ -396,10 +395,13 @@ export async function syncOutbound(db, workspaceId) {
         changed = true;
       }
       // Only confirmed delivery clears the waiting-for-reply state.
+      // A contact without a recorded inbound message has nothing to reply to, so any confirmed send clears the wait.
+      const lastInbound = Date.parse(c.lastInboundAt);
       if (
         message.type !== "template" &&
         ["sent", "delivered", "read"].includes(row.status) &&
-        Date.parse(row.created_at) >= Date.parse(c.lastInboundAt) &&
+        (!Number.isFinite(lastInbound) ||
+          Date.parse(row.created_at) >= lastInbound) &&
         (!c.lastOutboundAt ||
           Date.parse(c.lastOutboundAt) < Date.parse(row.created_at))
       ) {
