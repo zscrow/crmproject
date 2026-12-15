@@ -1819,7 +1819,10 @@ input[type="radio"] {
   margin: 6px 0;
 }
 .message-attachment img {
-  max-width: 100%;
+  display: block;
+  max-width: min(100%, 320px);
+  max-height: 280px;
+  object-fit: cover;
   border-radius: 12px;
 }
 .media-file-button,
@@ -1855,6 +1858,7 @@ input[type="radio"] {
 }
 .compact-composer {
   position: relative;
+  flex: none;
   display: grid;
   gap: 8px;
   padding: 12px 18px 14px;
@@ -1940,7 +1944,46 @@ input[type="radio"] {
   background: var(--card-2);
   font-size: 12.5px;
 }
+.attachment-draft {
+  max-width: 280px;
+  min-width: 0;
+}
+.attachment-draft img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.attachment-draft > span,
+.attachment-draft > b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.attachment-draft > span b {
+  font-weight: 650;
+}
+.attachment-draft > button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--card);
+  font-size: 16px;
+  line-height: 1;
+}
+.attachment-draft > button:hover {
+  background: var(--coral);
+  color: #fff;
+}
 .attachment-drafts {
+  max-height: 96px;
+  overflow-y: auto;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
