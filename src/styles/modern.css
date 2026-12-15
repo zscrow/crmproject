@@ -1,58 +1,70 @@
 /*
- * Visual refresh. Loaded last in main.jsx, so it overrides the earlier layers
+ * Visual system. Loaded last in main.jsx, so it overrides the earlier layers
  * (style, clean, operations, refinement, react) without changing markup or logic.
+ * Light and dark themes share the same components; only the tokens change.
  */
 
+/* ---------- Tokens: light ---------- */
 :root {
-  --accent: #0f766e;
-  --accent-strong: #115e59;
-  --accent-on-dark: #5eead4;
-  --green: #0f766e;
-  --ink: #0f172a;
-  --muted: #5b6b7f;
-  --border: #e2e8f0;
-  --bg: #f3f6fa;
-  --soft: #e6f6f2;
+  --accent: #6457e4;
+  --accent-strong: #5143d1;
+  --accent-on-dark: #c4bcff;
+  --accent-soft: #ecebff;
+  --green: #1f9d6b;
+  --ink: #1b1d2e;
+  --muted: #6b7088;
+  --border: #e3e5ef;
+  --bg: #f3f4fa;
   --surface: #ffffff;
-  --radius: 14px;
+  --surface-2: #f7f8fc;
+  --soft: #ecebff;
+  --sidebar-from: #23263b;
+  --sidebar-to: #171929;
+  --radius: 16px;
   --radius-sm: 10px;
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
-  --shadow-md: 0 10px 28px -14px rgb(15 23 42 / 0.25);
-  --ring: 0 0 0 3px rgb(15 118 110 / 0.28);
+  --shadow-sm: 0 1px 2px rgb(20 22 40 / 0.05);
+  --shadow-md: 0 12px 30px -16px rgb(20 22 40 / 0.28);
+  --ring: 0 0 0 3px rgb(100 87 228 / 0.28);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* ---------- Tokens: dark (inspired by the dark dashboard references) ---------- */
 html[data-theme="dark"] {
-  --accent: #2dd4bf;
-  --accent-strong: #14b8a6;
-  --accent-on-dark: #5eead4;
-  --green: #5eead4;
-  --ink: #e6edf7;
-  --muted: #9fb0c4;
-  --border: #263447;
-  --bg: #0b1220;
-  --soft: #12332f;
-  --surface: #111a2b;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 14px 32px -14px rgb(0 0 0 / 0.7);
-  --ring: 0 0 0 3px rgb(94 234 212 / 0.3);
+  --accent: #8b7cff;
+  --accent-strong: #7360f2;
+  --accent-on-dark: #c4bcff;
+  --accent-soft: #2b2857;
+  --green: #3ddc97;
+  --ink: #eef0f8;
+  --muted: #9097b2;
+  --border: #2c3046;
+  --bg: #161826;
+  --surface: #1f2237;
+  --surface-2: #262a42;
+  --soft: #2b2857;
+  --sidebar-from: #1d2035;
+  --sidebar-to: #14152a;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 16px 34px -16px rgb(0 0 0 / 0.75);
+  --ring: 0 0 0 3px rgb(139 124 255 / 0.35);
 }
 
 body {
   font-family: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--ink);
   background: var(--bg);
 }
-
 h1,
 h2 {
   letter-spacing: -0.02em;
 }
 
-/* Demo banner: keep its text out from under the fixed sidebar. */
+/* ---------- Demo banner ---------- */
 .demo-banner {
-  background: linear-gradient(90deg, #0f3d35, #134e44);
+  background: linear-gradient(90deg, #2a2466, #1f2a5c);
 }
 @media (min-width: 1001px) {
   .demo-banner {
@@ -60,41 +72,75 @@ h2 {
   }
 }
 
-/* Sidebar */
+/* ---------- Sidebar ---------- */
 .sidebar {
-  background: linear-gradient(180deg, #0f2140 0%, #0a1930 100%);
+  background: linear-gradient(
+    180deg,
+    var(--sidebar-from) 0%,
+    var(--sidebar-to) 100%
+  );
+  border-right: 1px solid rgb(255 255 255 / 0.04);
+}
+.nav-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  margin-top: 14px;
+  color: rgb(255 255 255 / 0.45);
 }
 .nav-item {
-  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 14px;
+  gap: 10px;
+  border-radius: 12px;
+  color: rgb(255 255 255 / 0.7);
   transition:
     background-color 0.18s var(--ease),
     color 0.18s var(--ease),
     transform 0.18s var(--ease);
 }
 .nav-item:hover {
-  background: rgb(255 255 255 / 0.07);
-  transform: translateX(2px);
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
 }
 .nav-item.active {
-  background: rgb(255 255 255 / 0.1);
-  box-shadow: inset 3px 0 0 var(--accent-on-dark);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 10px 22px -12px var(--accent);
 }
 .nav-item:focus-visible {
-  box-shadow:
-    inset 3px 0 0 var(--accent-on-dark),
-    0 0 0 2px rgb(94 234 212 / 0.55);
+  box-shadow: 0 0 0 2px var(--accent-on-dark);
 }
 
-/* Top bar */
+/* ---------- Top bar ---------- */
 .topbar {
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  min-height: 56px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
-/* Buttons: consistent hover, press and focus feedback */
+/* ---------- Layout density ---------- */
+.content {
+  padding: 22px 26px 32px;
+}
+.service-heading {
+  margin-bottom: 14px;
+}
+.service-heading h1 {
+  font-size: 22px;
+  font-weight: 650;
+  margin: 0;
+}
+.service-heading p {
+  font-size: 13px;
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+/* ---------- Buttons ---------- */
 button {
+  font-family: inherit;
   transition:
     background-color 0.18s var(--ease),
     border-color 0.18s var(--ease),
@@ -118,19 +164,22 @@ button:active:not(:disabled) {
   color: #fff;
   border-color: transparent;
   border-radius: var(--radius-sm);
-  box-shadow: 0 8px 18px -10px rgb(15 118 110 / 0.7);
+  box-shadow: 0 10px 22px -12px var(--accent);
 }
 .primary:hover:not(:disabled) {
-  filter: brightness(1.06);
+  filter: brightness(1.07);
   transform: translateY(-1px);
 }
 .secondary {
   border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
 }
 .secondary:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  color: var(--accent);
 }
-
 :focus-visible {
   outline: none;
 }
@@ -142,14 +191,17 @@ textarea:focus-visible {
   box-shadow: var(--ring);
 }
 
-/* Form fields */
-input,
+/* ---------- Form fields ---------- */
+input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
+  font-size: 14px;
+  font-weight: 400;
+  font-family: inherit;
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--ink);
-  border-color: var(--border);
+  border: 1px solid var(--border);
   transition:
     border-color 0.15s var(--ease),
     box-shadow 0.15s var(--ease);
@@ -157,16 +209,41 @@ textarea {
 input:hover,
 select:hover,
 textarea:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.service-search,
+.search {
+  gap: 8px;
+}
+.service-search input,
+.search input,
+.search-field input {
+  padding-left: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme="dark"] .primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
 }
 
-/* Cards and panels */
+/* ---------- Cards and panels ---------- */
+.contact-card,
+.service-card,
+.team-card,
+.library-card,
+.surface,
+.settings-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
 .contact-card,
 .service-card,
 .team-card,
 .library-card {
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
   transition:
     transform 0.22s var(--ease),
     box-shadow 0.22s var(--ease),
@@ -178,145 +255,104 @@ textarea:hover {
 .library-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
 }
 .message-bubble {
   border-radius: 16px;
 }
-
-/* Filter chips and tabs */
-.tab {
-  border-radius: 999px;
-}
-.tab:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  color: var(--accent);
+.settings-form {
+  max-width: 960px;
+  padding: 26px 28px;
 }
 
-/* Density: a tighter, more scannable CRM layout */
-body {
-  font-size: 14px;
-  line-height: 1.45;
+/* ---------- Conversation tiles (attendance) ---------- */
+.service-tile {
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border-top-color: var(--border);
+  border-right-color: var(--border);
+  border-bottom-color: var(--border);
 }
-.content {
-  padding: 20px 24px 32px;
+.service-tile-main {
+  gap: 8px;
+  min-height: 0;
+  padding: 14px 16px 8px;
+  background: transparent;
+  color: var(--ink);
 }
-.topbar {
-  min-height: 52px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-.sidebar {
-  padding-top: 20px;
-}
-.nav-label {
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  margin-top: 14px;
-}
-.nav-item {
-  padding: 8px 10px;
-  font-size: 14px;
-  gap: 10px;
-}
-.service-heading {
-  margin-bottom: 12px;
-}
-.service-heading h1 {
-  font-size: 22px;
-  font-weight: 650;
-  margin: 0;
-}
-.service-heading p {
-  font-size: 13px;
-  margin: 2px 0 0;
+.service-tile-footer {
+  font-size: 12px;
   color: var(--muted);
+  padding: 8px 16px 12px;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+.service-grid {
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 
-/* Sector quick bar as compact pills */
+/* ---------- Segmented controls: sector bar, filters, tabs ---------- */
 .sector-quickbar {
   gap: 6px;
   flex-wrap: wrap;
   margin-bottom: 10px;
 }
-.sector-quickbar button {
+.sector-quickbar button,
+.audit-tabs button,
+.message-library-tabs button,
+.transfer-tabs button,
+.service-tabs button,
+.unanswered-filter {
+  height: 34px;
+  padding: 0 14px;
   border-radius: 999px;
-  padding: 5px 12px;
   font-size: 13px;
+  font-weight: 500;
   border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--ink);
 }
-.sector-quickbar button.active {
-  background: var(--soft);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+.sector-quickbar button:hover:not(:disabled),
+.audit-tabs button:hover:not(:disabled),
+.message-library-tabs button:hover:not(:disabled),
+.transfer-tabs button:hover:not(:disabled),
+.service-tabs button:hover:not(:disabled),
+.unanswered-filter:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
   color: var(--accent);
+}
+.sector-quickbar button.active,
+.audit-tabs button.active,
+.message-library-tabs button.active,
+.transfer-tabs button.active,
+.service-tabs button.active,
+.unanswered-filter.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
   font-weight: 600;
 }
-
-/* Toolbar: one row, one height */
 .service-toolbar {
   gap: 8px;
   align-items: center;
   margin-bottom: 12px;
 }
 .service-search input,
-.queue-sort-control select,
-.unanswered-filter {
+.queue-sort-control select {
   height: 36px;
   font-size: 13px;
 }
-.service-search input {
-  padding-left: 34px;
-}
-.service-search svg {
-  left: 12px;
-}
-.unanswered-filter {
-  padding: 0 12px;
+.tab {
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 500;
-}
-.unanswered-filter:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-}
-.unanswered-filter.active {
-  background: var(--soft);
-  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
-  color: var(--accent);
-  font-weight: 600;
 }
 
-/* Conversation tiles: denser, clearer hierarchy */
-.service-grid {
-  gap: 10px;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-}
-.service-tile {
-  padding: 12px 14px;
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.service-tile-main {
-  gap: 8px;
-  min-height: 0;
-  padding: 12px 14px 6px;
-}
-.service-tile-main > * {
-  margin-top: 0;
-}
-.service-tile-footer {
-  font-size: 12px;
-  color: var(--muted);
-  padding-top: 8px;
-  margin-top: 8px;
-}
-
-/* Client cards: tighter, with all actions on one row */
+/* ---------- Client cards: all actions on one row ---------- */
 .contact-card {
-  padding: 14px 16px;
+  padding: 16px 18px;
   gap: 10px;
 }
 .contact-card .card-top {
@@ -344,68 +380,31 @@ body {
   justify-content: center;
 }
 
-/* Consistent segmented tabs across pages (pills, one active style) */
-.audit-tabs button,
-.message-library-tabs button,
-.transfer-tabs button,
-.service-tabs button {
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
-}
-.audit-tabs button:hover:not(:disabled),
-.message-library-tabs button:hover:not(:disabled),
-.transfer-tabs button:hover:not(:disabled),
-.service-tabs button:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  color: var(--accent);
-}
-.audit-tabs button.active,
-.message-library-tabs button.active,
-.transfer-tabs button.active,
-.service-tabs button.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+/* ---------- Table-like lists ---------- */
+.audit-table th {
+  color: var(--muted);
   font-weight: 600;
+  font-size: 12px;
+}
+.audit-table td {
+  border-top: 1px solid var(--border);
 }
 
-/* Form fields: regular weight and comfortable text size */
-input:not([type="checkbox"]):not([type="radio"]),
-select,
-textarea {
-  font-size: 14px;
-  font-weight: 400;
+/* ---------- Motion preference ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Search: the icon is a flex sibling of the input, so only the gap is needed */
-.service-search,
-.search {
-  gap: 8px;
-}
-.service-search input,
-.search input {
-  padding-left: 0;
-}
-
-/* Settings form: use the available width instead of a narrow column */
-.settings-form {
-  max-width: 960px;
-  padding: 26px 28px;
-}
-
-/* Smaller screens: keep the header and navigation compact */
+/* ---------- Smaller screens ---------- */
 @media (max-width: 760px) {
   .content {
     padding: 14px 14px 24px;
-  }
-  .nav-item {
-    padding: 6px 8px;
   }
   /* Sector bar and filters scroll sideways instead of wrapping into many rows */
   .sector-quickbar,
@@ -440,21 +439,9 @@ textarea {
     flex: 0 0 auto;
     min-width: 78px;
   }
-  /* Agent selector: give the name room to show */
   .agent-switcher select {
     min-width: 170px;
     max-width: 100%;
     font-size: 13px;
-  }
-}
-
-/* Respect the user's motion preference */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
