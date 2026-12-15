@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { StoreContext, UiContext, useCrm, useUi } from "./context.jsx";
 import Crm from "./domain/crm.mjs";
 import { Icon, Avatar } from "./components/UI.jsx";
+import Overview from "./pages/Overview.jsx";
 import Attendance from "./pages/Attendance.jsx";
 import Contacts from "./pages/Contacts.jsx";
 import Conversation from "./pages/Conversation.jsx";
@@ -145,6 +146,7 @@ function Workspace() {
   const canLogs = Crm.capability(actor, "viewLogs");
   const items = [
     ["attendance", "Atendimentos", "chat"],
+    ["overview", "Painel", "home"],
     ["contacts", "Clientes", "contacts"],
     ["templates", "Templates", "mail"],
     ["reminders", "Lembretes", "clock"],
@@ -156,6 +158,7 @@ function Workspace() {
     ui.setViewer(null);
   }, [actor.id]);
   const titles = {
+    overview: "Visão geral",
     attendance: "Atendimentos",
     conversation: "Conversas",
     contacts: "Clientes",
@@ -201,23 +204,16 @@ function Workspace() {
         <a
           className="brand"
           href="#"
+          aria-label="Klivo, ir para os atendimentos"
           onClick={(e) => {
             e.preventDefault();
             ui.navigate("attendance");
           }}
         >
           <span className="brand-icon">K</span>
-          Klivo
+          <span className="brand-name">Klivo</span>
         </a>
-        <div className="workspace">
-          <span className="workspace-logo">M</span>
-          <span>
-            <b>{state.profile.company}</b>
-            <small>Área de trabalho</small>
-          </span>
-        </div>
-        <div className="nav-label">ATENDIMENTO</div>
-        <nav>
+        <nav aria-label="Principal">
           {items.map(([page, label, icon]) => (
             <button
               key={page}
@@ -225,58 +221,60 @@ function Workspace() {
               aria-current={ui.page === page ? "page" : undefined}
               onClick={() => ui.navigate(page)}
             >
-              <span>
+              <span className="nav-icon">
                 <Icon name={icon} />
               </span>
               <span className="nav-text">{label}</span>
             </button>
           ))}
-          <div className="nav-label admin">GERENCIAR</div>
+        </nav>
+        <div className="sidebar-bottom">
           <button
             className={`nav-item ${ui.page === "settings" ? "active" : ""}`}
+            aria-current={ui.page === "settings" ? "page" : undefined}
             onClick={() => ui.navigate("settings")}
           >
-            <span>
+            <span className="nav-icon">
               <Icon name="settings" />
             </span>
             <span className="nav-text">Configurações</span>
           </button>
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="connection">
-            <i />
-            <b>WhatsApp Business</b>
-            <small>
-              <InboxLabel />
-            </small>
-          </div>
-          <button className="user" onClick={() => ui.navigate("settings")}>
+          <button
+            className="user"
+            aria-label={`${actor.name}, ${actor.role}. Abrir configurações`}
+            onClick={() => ui.navigate("settings")}
+          >
             <Avatar contact={{ name: actor.name, color: "blue" }} />
-            <span>
-              <b>{actor.name}</b>
-              <small>{actor.role}</small>
-            </span>
-            <span>⌄</span>
           </button>
         </div>
       </aside>
-      <main>
+      <main className="app-main">
         <header className="topbar">
-          <div>
-            <span className="breadcrumb">Minha empresa</span>
-            <span className="slash">/</span>
+          <div className="topbar-title">
+            <span className="breadcrumb">{state.profile.company}</span>
             <b>{titles[ui.page] || "Lembretes"}</b>
           </div>
           <div className="top-actions">
+            <span className="connection" title="Status da integração">
+              <i />
+              <b>WhatsApp Business</b>
+              <small>
+                <InboxLabel />
+              </small>
+            </span>
             <CloudControls />
             <AccountControls />
             <button
               className="theme-toggle secondary"
+              aria-label={
+                state.theme === "dark" ? "Usar tema claro" : "Usar tema escuro"
+              }
+              title={state.theme === "dark" ? "Tema claro" : "Tema escuro"}
               onClick={() =>
                 actions.setTheme(state.theme === "dark" ? "light" : "dark")
               }
             >
-              {state.theme === "dark" ? "☀ Tema claro" : "☾ Tema escuro"}
+              <Icon name={state.theme === "dark" ? "sun" : "moon"} />
             </button>
             {!store.cloud && (
               <label className="agent-switcher">
@@ -300,7 +298,9 @@ function Workspace() {
           {store.cloud && session && (
             <WorkspaceOnboarding user={session.user} store={store} />
           )}
-          {ui.page === "attendance" ? (
+          {ui.page === "overview" ? (
+            <Overview />
+          ) : ui.page === "attendance" ? (
             <Attendance />
           ) : ui.page === "contacts" ? (
             <Contacts />
@@ -320,9 +320,6 @@ function Workspace() {
             <Attendance />
           )}
         </div>
-        <footer>
-          Feito para aproximar pessoas.<span>Klivo © 2026</span>
-        </footer>
       </main>
     </>
   );
